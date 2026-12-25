@@ -1,6 +1,8 @@
 # Project Management UI (Frontend)
 
 The web client for an internal **employee, project and resource management platform**. It covers employee administration, practices (departments), client and project management, team allocation, resource tracking, and administration of other internal apps that use this platform for single sign-on.
+![Uploading image.png…]()
+
 
 Backend: [workforce-hub-api](https://github.com/balaramakrishna-dev/workforce-hub-api) (FastAPI).
 
