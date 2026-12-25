@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-blue-primary: #07439C;
+  --font-sans: var(--font-poppins);
+  --font-heading: var(--font-azonix);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Improve font rendering on high-resolution and large displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi), (min-width: 1536px) {
+  body {
+    -webkit-font-smoothing: subpixel-antialiased;
+    letter-spacing: 0.01em;
+  }
+
+  /* Slightly increase font weight on large screens for better clarity */
+  * {
+    font-weight: 450;
+  }
+
+  /* Restore specific font weights */
+  .font-medium, [class*="font-medium"] {
+    font-weight: 550;
+  }
+
+  .font-semibold, [class*="font-semibold"] {
+    font-weight: 650;
+  }
+
+  .font-bold, [class*="font-bold"] {
+    font-weight: 750;
+  }
+
+  .font-normal, [class*="font-normal"] {
+    font-weight: 450;
+  }
+
+  .font-light, [class*="font-light"] {
+    font-weight: 350;
+  }
+}
+
+/* NProgress bar color */
+#nprogress .bar {
+  background: #3b82f6;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px #3b82f6, 0 0 5px #3b82f6;
+}
+
+/* Hide scrollbar */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Responsive text utilities - apply globally for consistency */
+  .text-responsive-xs {
+    @apply md:text-xs 2xl:text-sm;
+  }
+
+  .text-responsive-sm {
+    @apply md:text-sm 2xl:text-base;
+  }
+
+  .text-responsive-base {
+    @apply md:text-base 2xl:text-lg;
+  }
+
+  .text-responsive-lg {
+    @apply md:text-lg 2xl:text-xl;
+  }
+
+  .text-responsive-xl {
+    @apply md:text-xl 2xl:text-2xl;
+  }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite ease-in-out;
+}
